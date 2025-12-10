@@ -1,4 +1,4 @@
---* Milestone 1: Inital Setup *--
+# --* Milestone 1: Inital Setup *--
 After initialzing and setting up our systems, using Linux VirtualBox, Zeek, Wireshark, and Virus Total. We imported the CTU-13 PCAP dataset so that we could conduct our investigation. 
 
 Objective: ​
