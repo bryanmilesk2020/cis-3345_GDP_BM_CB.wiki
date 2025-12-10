@@ -31,7 +31,7 @@ SHA-256: b04dfbdcb5735e64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a​
 ​
 We used the cryptographic hashes to verify that the PCAP is authentic and unmodified​
 ​
---* Milestone 2: Inital Network Suvery *--
+# --* Milestone 2: Inital Network Suvery *--
 Top Source IP:​
 88,049 connections with 147.32.84.165​
 ​
@@ -94,27 +94,27 @@ HTTPS traffic cannot be easily inspected without TLS keys​
 Interpretation:​
 We concluded that the malware likely used HTTPS as its main encrypted communication channel for sending system data and to receive commands. The bot relied on HTTPS for stealthy, encrypted command-and-control communication.​
 
---* Milestone 3: Attacker Identification *--
+# --* Milestone 3: Attacker Identification *--
 * 147.32.84.165 is the IP some of the most documented connections​
 * Each connection is initiated at roughly 5 second intervals: More automated, than human browsing​
 * Connection state field is "RSTR", meaning the responder resets the connection, rather than terminating it like normal​
 * 209.173.182.133 is communicating on port 3389, standard for Remote Desktop Protocol​
 * This activity started on Mon Aug 15 8:37 PM​
 ​
---* Milestone 4: Reconstructing Attack Methodology *--
+# --* Milestone 4: Reconstructing Attack Methodology *--
 Timeline of suspicious activity:​
 * Mon Aug 15 10:19:51 AM 2011 : 147.32.84.165 sends GET requests to 94.63.149.152 for a suspicious uri called /rus.php​
 * Mon Aug 15 10:21:58 AM to 11:15:53 AM 2011 : Responder 91.220.0.52 sends POST requests of more than 200,000 bytes to suspected infected host 147.32.84.165 a total of 5 times.​
 * Mon Aug 15 02:49:09 PM 2011 : 147.32.84.165 sends GET request to 60.190.223.75 for a suspicious download called /p/out/kp.exe​
 * Mon Aug 15 08:37:25 – 08:43:51 PM 2011 : 209.173.182.133 initiates connections with 147.32.84.165 every 5-6 seconds through RDP protocol​
 
---* Milestone 5: Data Exfiltration *--
+# --* Milestone 5: Data Exfiltration *--
 We discovered parsed fields from http.log showing only POST requests​
 Evidence of orig_bytes and resp_bytes​
 From time to time there is a sharp increase in byte size of messages, potentially a sign of data exfiltration​
 Random host names are shown, which could be malware-generated​
 
---* Milestone 6: Malicious File Carving *--
+# --* Milestone 6: Malicious File Carving *--
 The process​
 * Open Wireshark​
 * Go to 'File' top left -> select 'Open'​
@@ -139,7 +139,7 @@ Suspicious file name: /rus.php​
 We again calculated the SHA256 file hash​
 ​The hash is then searched on VirusTotal, with a result of 57/70 vendors rating it as malicious ​
 
---* Milestone 7: Final Report *--
+# --* Milestone 7: Final Report *--
 - 147.32.84.165​ -
 * Initiated many connections that occurred at steady intervals of very 5 or 30 seconds, not characteristic of human browsing, and is most likely C2C beaconing​
 * Tried to request malware files such as /rus.php or kp.exe​
