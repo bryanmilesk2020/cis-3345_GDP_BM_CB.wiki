@@ -138,11 +138,11 @@ We concluded that the malware likely used HTTPS as its main encrypted communicat
 * ​The hash is then searched on VirusTotal, with a result of 57/70 vendors rating it as malicious ​
 
 # Milestone 7: Final Report 
-## - 147.32.84.165​ -
+### - 147.32.84.165​ -
 * Initiated many connections that occurred at steady intervals of very 5 or 30 seconds, not characteristic of human browsing, and is most likely C2C beaconing​
 * Tried to request malware files such as /rus.php or kp.exe​
 
-## - 209.173.182.133​ -
+### - 209.173.182.133​ -
 * Tried to connect to already compromised 147.32.84.165 at repeated intervals through RDP, all connections were resetted by 147.32.84.165 instead of being gracefully terminated like normal​
 
 ### - Interpretation -
