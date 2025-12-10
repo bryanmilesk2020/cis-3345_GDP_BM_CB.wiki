@@ -10,7 +10,7 @@
 ## September 7th, 2025
 * Project Planning & Checklist
 
-September 10, 2025
+## September 10, 2025
 * Team members added to GitHub
 * Refrencing Project_Kick_Off_Guide for specific requirements
 
