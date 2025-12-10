@@ -40,17 +40,17 @@
 * PCAP indepth analysis; hashes are used to determine if there is malicious activity
 
 ## November 29th, 2025
-* team compares findings
+* Team compares findings
 
 ## November 30th, 2025
-* slides progress
-* paper report started
+* Slides progress
+* Paper report started
 
 ## December 1st, 2025
 * Added to slides: images and more evidence
 
 ## December 2nd, 2025
-* added evidence findings to GitHub 
+* Added evidence findings to GitHub 
 
 ## December 3rd, 2025
 * Added evidence findings to GitHub
@@ -70,5 +70,5 @@
 * Final review over Slides, Report Paper, and Evidence findings.
 
 ## December 9th, 2025
-* finalization of information present on GitHub
+* Finalization of information present on GitHub
 * Completing the Wiki
