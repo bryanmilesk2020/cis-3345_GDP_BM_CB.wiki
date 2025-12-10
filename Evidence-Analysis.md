@@ -1,10 +1,10 @@
 # --* Milestone 1: Inital Setup *--
 After initialzing and setting up our systems, using Linux VirtualBox, Zeek, Wireshark, and Virus Total. We imported the CTU-13 PCAP dataset so that we could conduct our investigation. 
 
-Objective: ​
+## Objective: ​
 Analyze network traffic to identify the attackers' IPs, botnet behavior, and C2 communication.​
 ​
-Environments:​
+## Environments:​
 Kali Linux VM ​
 * Imported CTU-13 PCAP dataset​
 * Conducted log-based forensic review​
@@ -32,19 +32,19 @@ SHA-256: b04dfbdcb5735e64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a​
 We used the cryptographic hashes to verify that the PCAP is authentic and unmodified​
 ​
 # --* Milestone 2: Inital Network Suvery *--
-Top Source IP:​
+## Top Source IP:​
 88,049 connections with 147.32.84.165​
 ​
-Top Destination IPs:​
+## Top Destination IPs:​
 64162 connections with 184.173.217.40​
 4,820 connections with 147.32.80.9​
 ​
-Top protocols (in order)​
+## Top protocols (in order)​
 80,232 connections with unidentified protocols, DNS, HTTP, SSL, SMTP, DCE_RPC, and RDP​
 
 We concluded that there was indeed suspicious activity occuring within the network, the large intake of connections and requests is how we came to this conclusion. 
 
-- Custom C2 Channel -
+## - Custom C2 Channel -
 Evidence:​
 676 connections to IP 212.117.171.138​
 Using unusual high port 65500​
@@ -54,7 +54,7 @@ No associated service banner, likely encrypted or proprietary protocol​
 Interpretation:​
 Attackers often use obscure high ports to avoid detection. We noticed that the persistent connections here indicated a secondary C2 channel. The consistent communication with a single IP on a non-standard high port strongly suggested a stealthy custom command channel. ​
 
-- SMTP traffic -
+## - SMTP traffic -
 Evidence:​
 13,204 SMTP (port 25) connections​
 140 secure SMTP (port 587) connections​
@@ -64,7 +64,7 @@ Behavior aligns with botnet-driven spam or phishing campaigns​
 Interpretation: ​
 We concluded that the infected host was likely being used as a spam relay or email-distribution bot, contributing to malicious campaigns or data exfiltration. The abnormal volume of email traffic indicated that the host was compromised as part of the botnet operations. ​
 
-- SMB, NTLM, DCE-RPC Activity, Worm Behavior​ -
+## - SMB, NTLM, DCE-RPC Activity, Worm Behavior​ -
 Evidence:​
 124-133 internal connections using Windows-sharing protocols​
 These protocols are commonly abused in worm propagation​
@@ -73,7 +73,7 @@ Early Conficker-family malware used these exact channels to spread​
 Interpretation:​
 This evidence suggests the bot attempted a local network infection to expand the botnet's footprint, scanning or exploiting vulnerable Windows hosts. SMB/NTLM activity indicates possible lateral movement within the local network.  ​
 
-- DNS Abnormalities & Fast-Flux Indicators​ -
+## - DNS Abnormalities & Fast-Flux Indicators​ -
 Evidence:​
 4,821 outbound DNS queries​
 4,891 DNS service events​
@@ -84,7 +84,7 @@ Fast-flux is used by botnets to hide C2 systems behind constantly changing IPs�
 Interpretation:​
 This pattern strongly matches DGA (Domain Generation Algorithm) behavior, used by botnets like Conficker to evade takedown. We concluded the massive DNS traffic and rapidly changing domains revealed the behavior that was used to conceal the botnet infrastructure.​
 ​
-- Encrypted C2 Over HTTPS​ -
+## - Encrypted C2 Over HTTPS​ -
 Evidence:​
 64,162 connections to 184.173.217.40 on port 443​
 Far beyond normal web-browsing activity​
@@ -102,7 +102,7 @@ We concluded that the malware likely used HTTPS as its main encrypted communicat
 * This activity started on Mon Aug 15 8:37 PM​
 ​
 # --* Milestone 4: Reconstructing Attack Methodology *--
-Timeline of suspicious activity:​
+## Timeline of suspicious activity:​
 * Mon Aug 15 10:19:51 AM 2011 : 147.32.84.165 sends GET requests to 94.63.149.152 for a suspicious uri called /rus.php​
 * Mon Aug 15 10:21:58 AM to 11:15:53 AM 2011 : Responder 91.220.0.52 sends POST requests of more than 200,000 bytes to suspected infected host 147.32.84.165 a total of 5 times.​
 * Mon Aug 15 02:49:09 PM 2011 : 147.32.84.165 sends GET request to 60.190.223.75 for a suspicious download called /p/out/kp.exe​
@@ -115,7 +115,7 @@ From time to time there is a sharp increase in byte size of messages, potentiall
 Random host names are shown, which could be malware-generated​
 
 # --* Milestone 6: Malicious File Carving *--
-The process​
+## The process​
 * Open Wireshark​
 * Go to 'File' top left -> select 'Open'​
 * Locate your pcap file and select it​
@@ -128,7 +128,7 @@ The process​
 * Go to VirusTotal website, and paste the hash in search bar​
 * Results shows you how many vendors have rated it as malicious and what they labeled it as​
 ​
-Our findings consisted of:
+## Our findings consisted of:
 Suspicious file name: kp.exe​
 ​
 Using the mentioned instructions we calculated SHA256 hash as a malicious file​
@@ -140,12 +140,12 @@ We again calculated the SHA256 file hash​
 ​The hash is then searched on VirusTotal, with a result of 57/70 vendors rating it as malicious ​
 
 # --* Milestone 7: Final Report *--
-- 147.32.84.165​ -
+## - 147.32.84.165​ -
 * Initiated many connections that occurred at steady intervals of very 5 or 30 seconds, not characteristic of human browsing, and is most likely C2C beaconing​
 * Tried to request malware files such as /rus.php or kp.exe​
 
-- 209.173.182.133​ -
+## - 209.173.182.133​ -
 * Tried to connect to already compromised 147.32.84.165 at repeated intervals through RDP, all connections were resetted by 147.32.84.165 instead of being gracefully terminated like normal​
 
-- Interpretation -
+## - Interpretation -
 This could be a multi-stage attack. The attacker compromised 147.32.84.165 which propagated malware activity and C2C beaconing activity to maintain a persistent channel to the C2 server, allowing the attacker to get a foothold in the network. For the next stage, the attacker, 209.173.182.133, tried to get full control of the network through RDP by connecting to 147.32.84.165. Through RDP, the attacker can escalate their privileges and better explore the network, look for valuable files and sensitive information, configure backdoors, and disable security.​
