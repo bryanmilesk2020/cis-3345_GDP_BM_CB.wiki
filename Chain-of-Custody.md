@@ -1,5 +1,18 @@
----* Chain of Custody *---
+# Chain of Custody
+## Evidence Intake Log
+### Hashes: 
+* MD5: ded5f0029af0bcb71f4dc1116b9a2086​
+* SHA-1: 66e32f7867851ca26d3b46b5798d818b6770c1fe​
+* SHA-256: b04dfbdcb5735e64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a​
+​
+### Dataset:
+* Botnet-capture-20110815-fast-flux.pcap​
 
+### Tool Verification
+Our main use of verification was by Virus Total, were we inputted the hashes to determine if they were malicious. Virus Total returned to us that our files (in which we retrieved their hashes for input) were indeed malicious. 
+This included files kp.exe and /rus.php. Virus Total returned to us that 45/48 vendors determined file kp.exe to be malicious, and that 57/70 vendors concluded file /rus.php to be malicious as well. 
+
+## Overview of Role Delegation
 * Role Delegation:
 The roles under the Digital Forensics Project were as follows,
 * Lead Investigator (Project Manager):** Responsible for the overall case strategy, managing the GitHub Project board, and ensuring deadlines are met.
