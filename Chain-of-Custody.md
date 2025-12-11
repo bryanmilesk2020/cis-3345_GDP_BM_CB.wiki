@@ -8,6 +8,9 @@
 ### Dataset:
 * Botnet-capture-20110815-fast-flux.pcap​
 
+### Dates & Acquisition 
+The dates present within our system was August 15th, when the attack took place and compromised the user. We found this by reconstucting the attack methodology to determine when the attack began, where it spread to or attempted to, and the method of attack. We found a GET request to the attacker's IP address, for the malicious uri /rus.php. The attacker then sent POST requests of more than 200,000 bytes a total of five times, evidence of bot activity. Another GET request is sent for the malicious file kp.exe, which then allows the attacker to preform malicious connections via bot activity every 5 seconds through RDP protocol.
+
 ### Tool Verification
 Our main use of verification was by Virus Total, were we inputted the hashes to determine if they were malicious. Virus Total returned to us that our files (in which we retrieved their hashes for input) were indeed malicious. 
 This included files kp.exe and /rus.php. Virus Total returned to us that 45/48 vendors determined file kp.exe to be malicious, and that 57/70 vendors concluded file /rus.php to be malicious as well. 
